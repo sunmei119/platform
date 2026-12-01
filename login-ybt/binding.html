@@ -363,8 +363,8 @@
         </span>
       </div>
       <div class="head">
-        <h1 id="chooseTitle">选择绑定的机构</h1>
-        <p id="chooseDesc">你在桂教通平台关联了多个机构，请选择本次绑定的一项<br>一个平台仅可绑定一个机构，之后可在「账号信息 → 绑定管理」中切换</p>
+        <h1 id="chooseTitle">选择需要绑定的身份</h1>
+        <p id="chooseDesc">你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录</p>
       </div>
 
       <div class="search">
@@ -406,10 +406,6 @@
         </button>
       </div>
 
-      <p class="foot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 10.6v6"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>
-        机构由学校管理员在桂教通平台分配，若列表与实际情况不符，请联系管理员。
-      </p>
     </div>
 
     <!-- 进行中 -->
@@ -570,8 +566,8 @@
   /* ---------------- 场景文案：未登录发起（trust） / 已登录发起（cert） ---------------- */
   const T = IS_CERT ? {
     verified:   '当前账号已登录',
-    chooseTitle:'选择可信认证的机构',
-    chooseDesc: '当前账号尚未与可信平台建立绑定，请选择本次认证的机构<br>一个账号仅可绑定一个机构，之后可在「账号信息 → 绑定管理」中切换',
+    chooseTitle:'选择需要绑定的身份',
+    chooseDesc: '你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
     leftLb:     '桂教通账号',
     rightLb:    '可信平台',
     leftSb:     '已登录',
@@ -585,8 +581,8 @@
     step2Done:  '未查到，已新建'
   } : {
     verified:   '可信身份已核验通过',
-    chooseTitle:'选择绑定的机构',
-    chooseDesc: '你在桂教通平台关联了多个机构，请选择本次绑定的一项<br>一个平台仅可绑定一个机构，之后可在「账号信息 → 绑定管理」中切换',
+    chooseTitle:'选择需要绑定的身份',
+    chooseDesc: '你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
     leftLb:     '可信身份',
     rightLb:    '桂教通账号',
     leftSb:     '已认证',
