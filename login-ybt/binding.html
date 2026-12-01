@@ -192,20 +192,6 @@
   .search .clr:hover{background:#d8e0eb;color:var(--ink-700);}
   .search .clr svg{width:10px;height:10px;}
 
-  /* 身份页签：按教师 / 管理员区分，彩色标识（教师青绿、管理员蓝紫，对应截图标签色） */
-  .id-tabs{display:flex;gap:8px;margin:10px 0 0;flex:none;}
-  .id-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-    border:1.5px solid #e3eaf3;background:#fff;color:var(--ink-500);
-    font-size:12px;font-weight:600;cursor:pointer;transition:all .18s cubic-bezier(.16,1,.3,1);flex:none;}
-  .id-tab:hover{border-color:#c8d4e4;color:var(--ink-700);}
-  .id-tab .n{font-size:11px;line-height:1;padding:2px 7px;border-radius:999px;background:#eef2f8;color:var(--ink-500);font-weight:600;}
-  .id-tab[data-role="all"].on{border-color:#c9d4e3;background:#f4f7fb;color:var(--ink-900);}
-  .id-tab[data-role="all"].on .n{background:#c9d4e3;color:#42536e;}
-  .id-tab[data-role="teacher"].on{border-color:#8adcd8;background:#e4f7f6;color:#0a8f8a;}
-  .id-tab[data-role="teacher"].on .n{background:#0fa69f;color:#fff;}
-  .id-tab[data-role="admin"].on{border-color:#aab8f7;background:#eef0fe;color:#4657d8;}
-  .id-tab[data-role="admin"].on .n{background:#5a6ef0;color:#fff;}
-
   .list-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;
     font-size:11px;color:#6d7e96;flex:none;}
   .list-meta .hint{color:#9dabbe;}
@@ -240,8 +226,13 @@
   .org-item[aria-checked="true"] .rd{border-color:var(--green);}
   .org-item[aria-checked="true"] .rd::after{transform:scale(1);}
   .og-main{flex:1;min-width:0;}
-  .og-name{display:block;font-size:13.5px;font-weight:600;color:var(--ink-900);letter-spacing:.2px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .og-name{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-900);letter-spacing:.2px;}
+  .og-name .og-tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* 身份标签：列表项内以彩色 tag 区分教师 / 管理员（教师青绿、管理员蓝紫，对应截图标签色） */
+  .og-tag{flex:none;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:600;line-height:1.6;letter-spacing:.5px;}
+  .og-tag.tag-teacher{color:#0a8f8a;background:#e4f7f6;border:1px solid #8adcd8;}
+  .og-tag.tag-admin{color:#4657d8;background:#eef0fe;border:1px solid #aab8f7;}
   .og-sub{display:block;font-size:11px;color:var(--ink-300);margin-top:3px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
@@ -399,12 +390,6 @@
       <div class="head">
         <h1 id="chooseTitle">选择需要绑定的身份</h1>
         <p id="chooseDesc">你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录</p>
-      </div>
-
-      <div class="id-tabs" id="idTabs" role="tablist" aria-label="按身份筛选">
-        <button class="id-tab" type="button" role="tab" data-role="all"><span>全部</span><span class="n">10</span></button>
-        <button class="id-tab" type="button" role="tab" data-role="teacher"><span>教师</span><span class="n">7</span></button>
-        <button class="id-tab" type="button" role="tab" data-role="admin"><span>管理员</span><span class="n">3</span></button>
       </div>
 
       <div class="search">
@@ -758,37 +743,17 @@
   /* 一个用户在桂教通可能关联多个身份，这里按真实场景给足数据量 */
   /* 有账号首次绑定：列表项按截图口径展示「身份 + 机构 + 姓名」，样式与 DOM 结构保持不变 */
   const ORGS = [
-    { org:'桂教通小学',               sub:'教师 · 孙小美',       role:'teacher', short:'桂教通小学' },
-    { org:'广东微校信息科技有限公司', sub:'教师 · 孙美',         role:'teacher', short:'广东微校' },
-    { org:'广西开放大学',             sub:'管理员 · 桂教通孙美', role:'admin',   short:'广西开放大学' },
-    { org:'中国东信-测试学校',        sub:'管理员 · 孙美',       role:'admin',   short:'测试学校' },
-    { org:'广西壮族自治区教育厅',     sub:'管理员 · 孙美',       role:'admin',   short:'自治区教育厅' },
-    { org:'南宁市第二中学',           sub:'教师 · 孙美',         role:'teacher', short:'南宁二中' },
-    { org:'广西师范大学附属中学',     sub:'教师 · 孙美',         role:'teacher', short:'师大附中' },
-    { org:'南宁市第三中学',           sub:'教师 · 孙美',         role:'teacher', short:'南宁三中' },
-    { org:'柳州市铁一中学',           sub:'教师 · 孙美',         role:'teacher', short:'柳铁一中' },
-    { org:'桂林市第十八中学',         sub:'教师 · 孙美',         role:'teacher', short:'桂林十八中' }
+    { org:'桂教通小学',               person:'孙小美',     role:'teacher', short:'桂教通小学' },
+    { org:'广东微校信息科技有限公司', person:'孙美',       role:'teacher', short:'广东微校' },
+    { org:'广西开放大学',             person:'桂教通孙美', role:'admin',   short:'广西开放大学' },
+    { org:'中国东信-测试学校',        person:'孙美',       role:'admin',   short:'测试学校' },
+    { org:'广西壮族自治区教育厅',     person:'孙美',       role:'admin',   short:'自治区教育厅' },
+    { org:'南宁市第二中学',           person:'孙美',       role:'teacher', short:'南宁二中' },
+    { org:'广西师范大学附属中学',     person:'孙美',       role:'teacher', short:'师大附中' },
+    { org:'南宁市第三中学',           person:'孙美',       role:'teacher', short:'南宁三中' },
+    { org:'柳州市铁一中学',           person:'孙美',       role:'teacher', short:'柳铁一中' },
+    { org:'桂林市第十八中学',         person:'孙美',       role:'teacher', short:'桂林十八中' }
   ];
-
-  /* 身份页签状态与渲染：默认「全部」，点选后列表按身份过滤 */
-  let curTab = 'all';
-  const idTabs = document.getElementById('idTabs');
-  function renderTabs(){
-    idTabs.querySelectorAll('.id-tab').forEach(el=>{
-      const r = el.dataset.role;
-      const n = r === 'all' ? ORGS.length : ORGS.filter(o => o.role === r).length;
-      el.querySelector('.n').textContent = n;
-      el.classList.toggle('on', r === curTab);
-      el.setAttribute('aria-selected', r === curTab ? 'true' : 'false');
-    });
-  }
-  idTabs.addEventListener('click', e=>{
-    const t = e.target.closest('.id-tab');
-    if(!t || t.dataset.role === curTab) return;
-    curTab = t.dataset.role;
-    renderTabs();
-    renderOrgs();
-  });
 
   const orgList      = document.getElementById('orgList');
   const listWrap     = document.getElementById('listWrap');
@@ -801,14 +766,14 @@
   const btnConfirmChoose = document.getElementById('btnConfirmChoose');
   let picked = null;
 
-  /* 渲染列表（优先匹配机构名，无命中时再退到身份 / 姓名等描述） */
+  /* 渲染列表（优先匹配机构名 / 身份关键词，无命中时再退到姓名） */
   function renderOrgs(){
     const kw = orgSearch.value.trim().toLowerCase();
-    const pool = curTab === 'all' ? ORGS : ORGS.filter(o => o.role === curTab);
-    let hit = pool;
+    let hit = ORGS;
     if(kw){
-      const byName = pool.filter(o => o.org.toLowerCase().indexOf(kw) >= 0);
-      hit = byName.length ? byName : pool.filter(o => o.sub.toLowerCase().indexOf(kw) >= 0);
+      const byName = ORGS.filter(o => o.org.toLowerCase().indexOf(kw) >= 0
+        || (kw === '教师' && o.role === 'teacher') || (kw === '管理员' && o.role === 'admin'));
+      hit = byName.length ? byName : ORGS.filter(o => o.person.toLowerCase().indexOf(kw) >= 0);
     }
     orgList.innerHTML = hit.map(o => `
       <button class="org-item" type="button" role="radio"
@@ -816,15 +781,15 @@
         data-org="${o.org}" data-short="${o.short}">
         <span class="rd"></span>
         <span class="og-main">
-          <span class="og-name">${o.org}</span>
-          <span class="og-sub">${o.sub}</span>
+          <span class="og-name"><span class="og-tag tag-${o.role}">${o.role === 'teacher' ? '教师' : '管理员'}</span><span class="og-tx">${o.org}</span></span>
+          <span class="og-sub">${o.person}</span>
         </span>
       </button>`).join('');
     orgList.hidden = hit.length === 0;
     noResEl.hidden = hit.length > 0;
     orgCount.textContent = kw
       ? '找到 ' + hit.length + ' 个匹配身份'
-      : '共 ' + pool.length + ' 个身份';
+      : '共 ' + ORGS.length + ' 个身份';
     orgClear.hidden = !kw;
     orgList.scrollTop = 0;
     syncFade();
@@ -836,7 +801,6 @@
     listWrap.classList.toggle('at-end', atEnd);
   }
   orgList.addEventListener('scroll', syncFade);
-  renderTabs();
   renderOrgs();
 
   /* 选择状态同步到摘要条与确认按钮 */
