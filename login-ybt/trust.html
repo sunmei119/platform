@@ -372,9 +372,9 @@
     Object.keys(DEMO_BTNS).forEach(k => DEMO_BTNS[k].classList.toggle('on', k === mode));
     toast(msg);
   }
-  bFirst.addEventListener('click', ()=>pickDemo('first',  '演示模式：首次登录 · 已有桂教通账号（需选择绑定机构）'));
-  bNew  .addEventListener('click', ()=>pickDemo('newacc', '演示模式：首次登录 · 无桂教通账号（按社会群体自动建档）'));
-  bBound.addEventListener('click', ()=>pickDemo('bound',  '演示模式：已绑定账号（静默登录，不再选择机构）'));
+  bFirst.addEventListener('click', ()=>pickDemo('first',  '演示模式：首次登录 · 已有桂教通账号（需选择绑定身份）'));
+  bNew  .addEventListener('click', ()=>pickDemo('newacc', '演示模式：首次登录 · 无桂教通账号（提示联系管理员维护）'));
+  bBound.addEventListener('click', ()=>pickDemo('bound',  '演示模式：已绑定账号（静默登录，不再选择身份）'));
 </script>
 </body>
 </html>

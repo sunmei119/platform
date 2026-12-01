@@ -231,15 +231,35 @@
   .og-sub{display:block;font-size:11px;color:var(--ink-300);margin-top:3px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
-  /* 无桂教通账号时的自动建档提示条 */
-  .newacc{
-    display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:10px 12px;border-radius:9px;
-    background:#f6f9ff;border:1px solid #dfe8f6;font-size:11.5px;color:var(--ink-500);line-height:1.7;
-    animation:fadeUp .34s var(--ease);
+  /* ---------------- 无账号提示态：不自动建档，引导联系管理员维护 ---------------- */
+  .blocked-view{display:none;text-align:center;padding:6px 0 2px;}
+  .panel.blocked .choose-view,
+  .panel.blocked .busy-view,
+  .panel.blocked .done-view{display:none;}
+  .panel.blocked .blocked-view{display:block;animation:fadeUp .34s var(--ease);}
+  .blk-ic{
+    width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    background:#fff4e6;color:#e08a12;border:1px solid #ffdca8;
   }
-  .newacc>svg{flex:none;width:14px;height:14px;margin-top:2px;color:#4a86c8;}
-  .newacc b{display:block;font-size:12px;color:var(--ink-900);font-weight:700;margin-bottom:2px;}
-  .newacc em{font-style:normal;color:#1a6fb5;font-weight:600;background:#eaf2fd;padding:1px 5px;border-radius:4px;}
+  .blk-ic svg{width:30px;height:30px;}
+  .blocked-view h2{font-size:19px;font-weight:800;letter-spacing:.3px;color:var(--ink-900);}
+  .blk-desc{margin-top:9px;font-size:12.5px;color:var(--ink-500);line-height:1.75;}
+  .blk-path{
+    margin-top:20px;padding:14px 16px;border-radius:10px;text-align:left;
+    background:#f7f9fc;border:1px solid #e8edf4;
+  }
+  .blk-path b{display:block;font-size:12px;color:var(--ink-900);margin-bottom:8px;}
+  .blk-path ol{margin:0;padding-left:18px;font-size:12px;color:var(--ink-700);line-height:1.95;}
+  .blk-path li{padding-left:2px;}
+  .blk-path a{color:var(--green-d);font-weight:600;word-break:break-all;}
+  .blk-acts{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .blk-acts a{
+    height:40px;padding:0 20px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;transition:filter .18s;
+  }
+  .blk-acts a:hover{filter:brightness(1.04);}
+  .blk-acts .primary{color:#fff;background:linear-gradient(135deg,#00c9a7,#00b89e);box-shadow:0 10px 22px rgba(0,184,158,.28);}
+  .blk-acts .ghost{color:var(--ink-700);background:#f2f5fa;border:1px solid #e8edf4;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
   /* 搜索无结果 */
@@ -469,15 +489,6 @@
         </li>
       </ul>
 
-      <!-- 手机号在桂教通无账号时：系统自动建档（社会群体 / 社会机构·可信认证） -->
-      <div class="newacc" id="newAcc" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20.2c.7-3.6 3.8-5.7 7.4-5.7s6.7 2.1 7.4 5.7"/></svg>
-        <div>
-          <b>未查到桂教通账号，已为你自动创建</b>
-          身份 <em>社会群体</em> · 机构 <em>社会机构</em> · 部门 <em>可信认证</em>
-        </div>
-      </div>
-
       <p class="foot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 10.6v6"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>
         绑定关系仅用于身份对应，不改变你在桂教通已有的机构与权限。请勿关闭本页面。
@@ -496,6 +507,27 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6.2 18.6 12l-6.1 5.8"/></svg>
       </a>
       <p class="will">即将自动跳转 · 若未跳转请 <a href="portal-harmony/index.html">点此手动进入</a></p>
+    </div>
+
+    <!-- 无账号：不自动建档，引导联系管理员维护人员信息 -->
+    <div class="blocked-view" id="blockedView">
+      <span class="blk-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5.6"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <h2>在桂教通平台暂无账号</h2>
+      <p class="blk-desc">请联系管理员维护人员信息，维护完成后再进行可信认证。</p>
+      <div class="blk-path">
+        <b>维护路径</b>
+        <ol>
+          <li>登录桂教通门户 <a href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">https://www.gx.smartedu.cn/portal</a></li>
+          <li>登录后进入「我的空间」</li>
+          <li>在顶部导航进入「组织中心」，维护对应的人员信息</li>
+        </ol>
+      </div>
+      <div class="blk-acts">
+        <a class="primary" href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">前往桂教通门户</a>
+        <a class="ghost" id="blkBack" href="trust.html">返回登录页</a>
+      </div>
     </div>
   </div>
 </div>
@@ -516,6 +548,7 @@
   const IS_CERT = qs.get('from') === 'cert';
   const PORTAL = 'portal-harmony/index.html?login=trust';
   const LOGIN  = IS_CERT ? 'portal-harmony/index.html?login=pwd' : 'trust.html';
+  document.getElementById('blkBack').href = LOGIN;
   const STEP_MS = 620;
 
   const panel  = document.getElementById('panel');
@@ -532,10 +565,6 @@
   const dTitle = document.getElementById('dTitle');
   const dDesc  = document.getElementById('dDesc');
   const dAcc   = document.getElementById('dAcc');
-  const newAccEl = document.getElementById('newAcc');
-
-  /* 手机号在桂教通无账号时，系统按此建档 */
-  const SOCIAL = { org:'社会机构 · 可信认证', short:'社会机构 · 可信认证' };
 
   /* 账号来自跳转参数，做掩码展示 */
   const rawAcc = (qs.get('acc') || '').trim();
@@ -547,8 +576,8 @@
     return v;
   }
 
-  /* first = 已有账号（需选机构）；newacc = 无账号（自动建档）；bound = 已绑定（静默登录）
-     可信认证场景（from=cert）不存在「无账号」，强制回到 first */
+  /* first = 已有账号（需选身份）；newacc = 无账号（提示联系管理员维护，不创建账号）；bound = 已绑定（静默登录）
+     可信认证场景（from=cert）由已登录账号发起，不存在「无账号」，强制回到 first */
   const rawMode = qs.get('mode');
   let mode = rawMode === 'bound' ? 'bound' : (rawMode === 'newacc' && !IS_CERT ? 'newacc' : 'first');
   let token = 0;              // 中断令牌：Esc 取消后所有在途定时器失效
@@ -610,25 +639,20 @@
   applyScene();
 
   /* ---------------- 首次登录：4 步绑定 ---------------- */
-  /* autoNew = true 时走「手机号无桂教通账号 → 自动建档」分支 */
-  function runFirst(autoNew){
+  function runFirst(){
     const my = ++token;
     clearAll();
-    panel.classList.remove('ok');
+    panel.classList.remove('ok','blocked');
     vSteps.style.display = '';
     vSteps.querySelectorAll('li').forEach(li=>{ li.className = ''; li.querySelector('.sx').textContent = '等待中'; });
-    newAccEl.hidden = true;
     vLink.className = 'link';
     vTrust.textContent = T.leftSb;
     vPortal.textContent = '匹配中…';
-    vTitle.textContent = autoNew ? '正在为你开通桂教通账号' : T.bindTitle;
-    vDesc.innerHTML = autoNew
-      ? '该手机号在桂教通暂无对应账号，将按社会群体身份自动建档<br>账号归入「社会机构 · 可信认证」部门，无需手动选择机构'
-      : T.bindDesc;
+    vTitle.textContent = T.bindTitle;
+    vDesc.innerHTML = T.bindDesc;
     setPct(0, T.steps[0]);
 
-    const target = autoNew ? SOCIAL : picked;
-    const tShort = target ? target.short : '桂教通账号';
+    const tShort = picked ? picked.short : '桂教通账号';
     const lis = [...vSteps.children];
     lis[0].className = 'done';
     lis[0].querySelector('.sx').textContent = '已完成';
@@ -638,29 +662,28 @@
     later(()=>{
       if(my !== token) return;
       lis[1].className = 'active';
-      lis[1].querySelector('.sx').textContent = autoNew ? '未查到账号，自动建档' : T.step2Run;
-      vPortal.textContent = '自动创建';
+      lis[1].querySelector('.sx').textContent = T.step2Run;
+      vPortal.textContent = '匹配中…';
     }, 260);
 
     later(()=>{
       if(my !== token) return;
       lis[1].className = 'done';
-      lis[1].querySelector('.sx').textContent = autoNew ? '已建档（社会群体）' : T.step2Done;
-      if(autoNew) newAccEl.hidden = false;   // 建档完成后展示新账号明细
+      lis[1].querySelector('.sx').textContent = T.step2Done;
       lis[2].className = 'active';
-      lis[2].querySelector('.sx').textContent = autoNew ? '写入「社会机构 · 可信认证」…' : '写入「' + tShort + '」…';
+      lis[2].querySelector('.sx').textContent = '写入「' + tShort + '」…';
       setPct(52, T.steps[2]);
-      vPortal.textContent = '建档中…';
+      vPortal.textContent = '已匹配';
     }, 260 + STEP_MS);
 
     later(()=>{
       if(my !== token) return;
       lis[2].className = 'done';
-      lis[2].querySelector('.sx').textContent = autoNew ? '账号已生成' : '绑定关系已建立';
+      lis[2].querySelector('.sx').textContent = '绑定关系已建立';
       lis[3].className = 'active';
-      lis[3].querySelector('.sx').textContent = autoNew ? '同步社会群体权限…' : '同步「' + tShort + '」权限…';
+      lis[3].querySelector('.sx').textContent = '同步「' + tShort + '」权限…';
       setPct(78, T.steps[3]);
-      vPortal.textContent = '已建档';
+      vPortal.textContent = '已匹配';
     }, 260 + STEP_MS * 2);
 
     later(()=>{
@@ -671,12 +694,10 @@
       vLink.classList.remove('run');
       vLink.classList.add('done');
       finish(my,
-        autoNew ? '账号已开通并完成绑定' : (IS_CERT ? '可信认证成功' : '绑定成功'),
-        autoNew
-          ? '已按社会群体身份生成桂教通账号，归入「社会机构 · 可信认证」部门'
-          : (IS_CERT
-              ? '当前账号已与「' + tShort + '」建立可信认证关系，将以可信认证方式登录'
-              : '可信身份已与「' + tShort + '」建立绑定'));
+        IS_CERT ? '可信认证成功' : '绑定成功',
+        IS_CERT
+          ? '当前账号已与「' + tShort + '」建立可信认证关系，将以可信认证方式登录'
+          : '可信身份已与「' + tShort + '」建立绑定');
     }, 260 + STEP_MS * 3);
   }
 
@@ -684,9 +705,8 @@
   function runBound(){
     const my = ++token;
     clearAll();
-    panel.classList.remove('ok');
+    panel.classList.remove('ok','blocked');
     vSteps.style.display = 'none';
-    newAccEl.hidden = true;
     vLink.className = 'link run';
     vTrust.textContent = T.leftSb;
     vPortal.textContent = '已绑定';
@@ -714,8 +734,8 @@
     }, 340);
   }
 
-  /* ---------------- 选择绑定机构 ---------------- */
-  /* 一个用户在桂教通可能关联多个机构，这里按真实场景给足数据量 */
+  /* ---------------- 选择绑定身份 ---------------- */
+  /* 一个用户在桂教通可能关联多个身份，这里按真实场景给足数据量 */
   const ORGS = [
     { org:'中国东信 · 测试学校',      sub:'南宁市青秀区 · 基础教育 · 学校管理员已审核',   short:'测试学校' },
     { org:'广西壮族自治区教育厅',      sub:'南宁市 · 省级教育行政部门 · 统一认证',        short:'自治区教育厅' },
@@ -815,12 +835,13 @@
   });
 
   function run(){
-    if(mode === 'bound'){ panel.classList.remove('choosing'); runBound(); return; }
-    /* 手机号在桂教通无账号：不询问机构，直接按社会群体身份建档 */
-    if(mode === 'newacc'){ panel.classList.remove('choosing'); picked = null; runFirst(true); return; }
-    /* 已有账号：先由用户手动选择机构，选完再开始绑定 */
+    /* 切换场景时先停掉在途动画与自动跳转 */
     token++; clearAll();
-    panel.classList.remove('ok','choosing');
+    panel.classList.remove('ok','choosing','blocked');
+    if(mode === 'bound'){ runBound(); return; }
+    /* 手机号在桂教通无账号：不创建账号，仅提示联系管理员维护人员信息 */
+    if(mode === 'newacc'){ panel.classList.add('blocked'); return; }
+    /* 已有账号：先由用户手动选择身份，选完再开始绑定 */
     panel.classList.add('choosing');
     picked = null;
     orgSearch.value = '';
@@ -838,7 +859,7 @@
     bBound.classList.toggle('on', mode === 'bound');
   }
   if(IS_CERT){
-    /* 可信认证由已登录账号发起，账号必然存在，不提供「无账号建档」分支 */
+    /* 可信认证由已登录账号发起，账号必然存在，不提供「无账号」分支 */
     bNew.hidden = true;
     bFirst.textContent = '未绑定 · 选择机构';
     bBound.textContent = '已绑定 · 静默登录';
