@@ -409,7 +409,7 @@
   .qp-actions .btn.noop:hover{filter:none;transform:none;}
   .qp-foot{margin-top:10px;font-size:11px;color:var(--ink-500);text-align:center;line-height:1.55;}
   .qp-foot a{color:#2c8fec;font-weight:600;border-bottom:1px solid rgba(44,143,236,.32);padding-bottom:1px;}
-  /* ---------- 可信登录标识 / 解绑入口 / 未登录态 ---------- */
+  /* ---------- 可信认证标识 / 解绑入口 / 未登录态 ---------- */
   [hidden]{display:none!important;}
   .acct-name{display:flex;align-items:center;gap:7px;min-width:0;}
   .acct-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -1122,8 +1122,8 @@ document.querySelector('.acct-btn.ghost').addEventListener('click', ()=>{
   setTimeout(()=>{ location.href = '../index.html'; }, 420);
 });
 
-/* ---------------- 登录态：可信登录标识 / 未登录态 ---------------- */
-/* ?login=trust（默认，来自可信登录）| ?login=pwd（普通账号密码登录）| ?state=guest（未登录） */
+/* ---------------- 登录态：可信认证标识 / 未登录态 ---------------- */
+/* ?login=trust（默认，来自可信认证）| ?login=pwd（普通账号密码登录）| ?state=guest（未登录） */
 const QS = new URLSearchParams(location.search);
 const IS_GUEST = QS.get('state') === 'guest';
 const IS_TRUST = QS.get('login') !== 'pwd';
@@ -1135,7 +1135,7 @@ if(IS_GUEST){
   /* 绑定管理属于登录后功能，未登录不展示 */
   document.getElementById('actBindings').hidden = true;
 }else if(IS_TRUST){
-  /* 可信登录：姓名右侧固定「可信环境」标签；不展示可信认证，改为解除绑定 */
+  /* 可信认证态：姓名右侧固定「可信环境」标签；隐藏「开通可信认证」入口，改为解除绑定 */
   document.getElementById('trustTag').hidden = false;
   document.getElementById('actTrust').hidden = true;
 }
@@ -1145,7 +1145,7 @@ document.getElementById('actBindings').addEventListener('click', ()=>{
   setTimeout(()=>{ location.href = '../bindings.html?login=' + from; }, 240);
 });
 
-/* 可信认证：非可信登录态发起。走与可信登录相同的判定——
+/* 开通可信认证：非已认证态发起。判定与登录页入口一致——
    未绑定 → 选机构并绑定；已绑定 → 静默登录；成功后以可信认证方式登录 */
 document.getElementById('actTrust').addEventListener('click', ()=>{
   if(IS_TRUST || IS_GUEST) return;

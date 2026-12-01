@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可信登录 · 桂教通统一身份认证</title>
+<title>可信认证 · 桂教通统一身份认证</title>
 <style>
   :root{
     --green:#00b89e;
@@ -197,7 +197,7 @@
           </svg>
         </span>
         <div>
-          <h2>可信登录</h2>
+          <h2>可信认证</h2>
           <p>一表通统一认证 · 请选择登录方式</p>
         </div>
       </div>
@@ -228,7 +228,6 @@
         </div>
         <div class="row-between">
           <label><input type="checkbox" id="remember" checked>记住账号</label>
-          <a href="javascript:toast('密码找回：请前往可信平台或联系管理员')">忘记密码？</a>
         </div>
         <button class="btn-login" type="submit" id="btnPwd"><span class="spinner"></span><span class="txt">登 录</span></button>
       </form>
@@ -246,14 +245,12 @@
         </div>
         <div class="row-between" style="margin-top:2px">
           <span style="font-size:11.5px;color:var(--ink-300)">验证码 5 分钟内有效</span>
-          <a href="javascript:toast('收不到验证码？请检查手机号是否为可信平台预留号码')">收不到验证码？</a>
         </div>
         <button class="btn-login" type="submit" id="btnSms"><span class="spinner"></span><span class="txt">登 录</span></button>
       </form>
 
       <div class="card-foot">
         <a href="index.html">← 使用桂教通账号密码登录</a>
-        <a href="javascript:toast('遇到问题？请联系学校管理员或平台客服')">遇到问题？</a>
       </div>
   </div>
 </main>

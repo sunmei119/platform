@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>桂教通 · 用户登录 · 可信登录对接（一表通）高保真原型</title>
+<title>桂教通 · 用户登录 · 可信认证对接（一表通）高保真原型</title>
 <style>
   :root{
     --teal-400:#00d1b2;
@@ -121,7 +121,7 @@
   .other-item{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;
     color:var(--link-blue);transition:.2s;position:relative;line-height:20px;}
   .other-item:hover{filter:brightness(1.1);}
-  /* 可信登录与通行证区分：品牌绿字体 */
+  /* 可信认证与通行证区分：品牌绿字体 */
   .other-item.trust{color:#00b89e;}
   .new-badge{font-size:10px;font-weight:700;color:#fff;background:var(--new-orange);
     border-radius:8px;padding:1px 6px;letter-spacing:.5px;line-height:1.4;}
@@ -366,7 +366,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 C 7 4, 4 4.5, 2.5 4.5 V 12 C 2.5 18 7 21 12 22.5 C 17 21 21.5 18 21.5 12 V 4.5 C 20 4.5 17 4 12 2 Z" fill="#2c8fec"/><path d="M8 11.5 L11 14.5 L16.5 8.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
             智教中国通行证
           </a>
-          <!-- 可信登录（与通行证区分：绿色字体 + 指纹图标） -->
+          <!-- 可信认证（与通行证区分：绿色字体 + 指纹图标） -->
           <div class="other-line">
             <a class="other-item trust" id="trustLogin" href="javascript:void(0)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00b89e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -375,7 +375,7 @@
                 <path d="M17.4 12v3.2"/>
                 <path d="M20 12v2.4"/>
               </svg>
-              可信登录
+              可信认证
             </a>
             <span class="new-badge">NEW</span>
           </div>
@@ -392,7 +392,7 @@
   <span class="pin" data-pin="1" style="left:26%;top:18%">1</span>
   <div class="pin-tip" data-tip="1" style="left:26%;top:26%"><b>1 背景（本次改动）</b><br/>背景采用教育场景等距插画（蓝→#00b89e 渐变），衬托教学场景与品牌形象。</div>
   <span class="pin" data-pin="2" style="left:0;top:0">2</span>
-  <div class="pin-tip" data-tip="2" style="left:0;top:0"><b>2 可信登录（本次新增）</b><br/>「其他登录方式」下方新增可信登录入口，用于一表通登录对接，免密统一认证。</div>
+  <div class="pin-tip" data-tip="2" style="left:0;top:0"><b>2 可信认证（本次新增）</b><br/>「其他登录方式」下方新增可信认证入口，用于一表通登录对接，免密统一认证。</div>
 </main>
 
 <!-- ===================== 右侧悬浮坞（复刻 portal-harmony，无管理员） ===================== -->
@@ -722,7 +722,7 @@
     });
   })();
 
-  /* ---------- 可信登录：进入可信身份统一认证页 ---------- */
+  /* ---------- 可信认证：进入可信身份统一认证页 ---------- */
   document.getElementById('trustLogin').addEventListener('click', e=>{
     e.preventDefault();
     e.stopPropagation();
@@ -758,7 +758,7 @@
     document.querySelectorAll('.pin,.pin-tip').forEach(el=>el.classList.remove('show'));
   }
   function placePin2(){
-    // pin2 锚定在「可信登录」行左侧空白，tip 展开在其下方
+    // pin2 锚定在「可信认证」行左侧空白，tip 展开在其下方
     const anchor = document.getElementById('trustLogin').getBoundingClientRect();
     const stage = document.getElementById('stage').getBoundingClientRect();
     const pin2 = document.querySelector('.pin[data-pin="2"]');

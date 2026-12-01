@@ -14,7 +14,7 @@
 │
 └── login-ybt/                     # 登录 / 可信认证 / 门户改版
     ├── index.html                 # 用户登录（密码登录 / 扫码登录 / 右侧下载悬浮坞）
-    ├── trust.html                 # 可信登录 · 统一身份认证
+    ├── trust.html                 # 可信认证 · 统一身份认证
     ├── binding.html               # 正在建立身份绑定（过渡页）
     ├── bindings.html              # 绑定管理
     ├── bg.jpg / logo.png
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | 应用数据大屏 | `bigscreen/index.html` | 教育应用数据可视化大屏（ECharts） |
 | 用户登录 | `login-ybt/index.html` | 密码登录 / 扫码登录双页签，右下角下载悬浮坞 |
-| 可信登录 | `login-ybt/trust.html` | 统一身份认证登录 |
+| 可信认证 | `login-ybt/trust.html` | 统一身份认证页（账号密码 / 短信登录） |
 | 身份绑定 | `login-ybt/binding.html` | 建立身份绑定的四步过渡流程 |
 | 绑定管理 | `login-ybt/bindings.html` | 已绑定账号列表与解绑 |
 | 门户首页 | `login-ybt/portal-harmony/index.html` | 门户首页，新增鸿蒙 APP 二维码下载 |

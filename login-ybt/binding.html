@@ -443,7 +443,7 @@
 
       <div class="head">
         <h1 id="vTitle">正在建立身份绑定</h1>
-        <p id="vDesc">首次通过可信登录，正在把可信身份与你的桂教通账号关联<br>仅建立身份对应关系，不会改变原有机构与权限</p>
+        <p id="vDesc">首次通过可信认证，正在把可信身份与你的桂教通账号关联<br>仅建立身份对应关系，不会改变原有机构与权限</p>
       </div>
 
       <div class="prog">
@@ -473,12 +473,12 @@
         </li>
       </ul>
 
-      <!-- 手机号在桂教通无账号时：系统自动建档（社会群体 / 社会机构·可信登录） -->
+      <!-- 手机号在桂教通无账号时：系统自动建档（社会群体 / 社会机构·可信认证） -->
       <div class="newacc" id="newAcc" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20.2c.7-3.6 3.8-5.7 7.4-5.7s6.7 2.1 7.4 5.7"/></svg>
         <div>
           <b>未查到桂教通账号，已为你自动创建</b>
-          身份 <em>社会群体</em> · 机构 <em>社会机构</em> · 部门 <em>可信登录</em>
+          身份 <em>社会群体</em> · 机构 <em>社会机构</em> · 部门 <em>可信认证</em>
         </div>
       </div>
 
@@ -513,8 +513,8 @@
 </div>
 
 <script>
-  /* from=trust：可信登录页发起（未登录 → 验手机号）
-     from=cert ：已登录用户在门户点「可信认证」发起（账号已存在，只判定是否已绑可信平台）
+  /* from=trust：登录页「可信认证」入口发起（未登录 → 验手机号）
+     from=cert ：门户「可信认证」入口发起（账号已存在，只判定是否已绑可信平台）
      两者共用同一套绑定判定：未绑定 → 选机构并绑定；已绑定 → 静默登录 */
   const qs = new URLSearchParams(location.search);
   const IS_CERT = qs.get('from') === 'cert';
@@ -539,7 +539,7 @@
   const newAccEl = document.getElementById('newAcc');
 
   /* 手机号在桂教通无账号时，系统按此建档 */
-  const SOCIAL = { org:'社会机构 · 可信登录', short:'社会机构 · 可信登录' };
+  const SOCIAL = { org:'社会机构 · 可信认证', short:'社会机构 · 可信认证' };
 
   /* 账号来自跳转参数，做掩码展示 */
   const rawAcc = (qs.get('acc') || '').trim();
@@ -567,7 +567,7 @@
     if(stageText) vStage.textContent = stageText;
   }
 
-  /* ---------------- 场景文案：可信登录 / 可信认证 ---------------- */
+  /* ---------------- 场景文案：未登录发起（trust） / 已登录发起（cert） ---------------- */
   const T = IS_CERT ? {
     verified:   '当前账号已登录',
     chooseTitle:'选择可信认证的机构',
@@ -592,7 +592,7 @@
     leftSb:     '已认证',
     steps:      ['可信身份核验','匹配桂教通账号','建立人员绑定关系','同步机构与权限'],
     bindTitle:  '正在建立身份绑定',
-    bindDesc:   '首次通过可信登录，正在把可信身份与你的桂教通账号关联<br>仅建立身份对应关系，不会改变原有机构与权限',
+    bindDesc:   '首次通过可信认证，正在把可信身份与你的桂教通账号关联<br>仅建立身份对应关系，不会改变原有机构与权限',
     boundTitle: '正在静默登录',
     boundDesc:  '你的可信身份已完成绑定，无需再次选择机构<br>正在校验绑定关系并同步机构与权限',
     boundOk:    '欢迎回来，正在为你进入桂教通平台',
@@ -627,7 +627,7 @@
     vPortal.textContent = '匹配中…';
     vTitle.textContent = autoNew ? '正在为你开通桂教通账号' : T.bindTitle;
     vDesc.innerHTML = autoNew
-      ? '该手机号在桂教通暂无对应账号，将按社会群体身份自动建档<br>账号归入「社会机构 · 可信登录」部门，无需手动选择机构'
+      ? '该手机号在桂教通暂无对应账号，将按社会群体身份自动建档<br>账号归入「社会机构 · 可信认证」部门，无需手动选择机构'
       : T.bindDesc;
     setPct(0, T.steps[0]);
 
@@ -652,7 +652,7 @@
       lis[1].querySelector('.sx').textContent = autoNew ? '已建档（社会群体）' : T.step2Done;
       if(autoNew) newAccEl.hidden = false;   // 建档完成后展示新账号明细
       lis[2].className = 'active';
-      lis[2].querySelector('.sx').textContent = autoNew ? '写入「社会机构 · 可信登录」…' : '写入「' + tShort + '」…';
+      lis[2].querySelector('.sx').textContent = autoNew ? '写入「社会机构 · 可信认证」…' : '写入「' + tShort + '」…';
       setPct(52, T.steps[2]);
       vPortal.textContent = '建档中…';
     }, 260 + STEP_MS);
@@ -677,7 +677,7 @@
       finish(my,
         autoNew ? '账号已开通并完成绑定' : (IS_CERT ? '可信认证成功' : '绑定成功'),
         autoNew
-          ? '已按社会群体身份生成桂教通账号，归入「社会机构 · 可信登录」部门'
+          ? '已按社会群体身份生成桂教通账号，归入「社会机构 · 可信认证」部门'
           : (IS_CERT
               ? '当前账号已与「' + tShort + '」建立可信认证关系，将以可信认证方式登录'
               : '可信身份已与「' + tShort + '」建立绑定'));
