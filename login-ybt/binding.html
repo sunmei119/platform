@@ -233,8 +233,9 @@
   .og-tag{flex:none;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:600;line-height:1.6;letter-spacing:.5px;}
   .og-tag.tag-teacher{color:#0a8f8a;background:#e4f7f6;border:1px solid #8adcd8;}
   .og-tag.tag-admin{color:#4657d8;background:#eef0fe;border:1px solid #aab8f7;}
-  .og-sub{display:block;font-size:11px;color:var(--ink-300);margin-top:3px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .og-sub{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--ink-300);
+    white-space:nowrap;}
+  .og-sub .og-sub-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;}
 
   /* ---------------- 无账号提示态：不自动建档，引导联系管理员维护 ---------------- */
   .blocked-view{display:none;text-align:center;padding:6px 0 2px;}
@@ -249,14 +250,42 @@
   .blk-ic svg{width:30px;height:30px;}
   .blocked-view h2{font-size:19px;font-weight:800;letter-spacing:.3px;color:var(--ink-900);}
   .blk-desc{margin-top:9px;font-size:12.5px;color:var(--ink-500);line-height:1.75;}
-  .blk-path{
-    margin-top:20px;padding:14px 16px;border-radius:10px;text-align:left;
+  /* 维护路径：三个独立「豆腐块」卡片，不再用 1/2/3 指引式列表 */
+  .blk-path{margin-top:20px;text-align:left;}
+  .blk-path-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .blk-path-h b{flex:none;font-size:12px;color:var(--ink-900);}
+  .blk-path-h::after{content:"";flex:1;height:1px;background:#eef2f7;}
+  .blk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .blk-card{
+    min-width:0;padding:12px 10px 13px;border-radius:12px;
     background:#f7f9fc;border:1px solid #e8edf4;
+    display:flex;flex-direction:column;align-items:flex-start;gap:7px;
   }
-  .blk-path b{display:block;font-size:12px;color:var(--ink-900);margin-bottom:8px;}
-  .blk-path ol{margin:0;padding-left:18px;font-size:12px;color:var(--ink-700);line-height:1.95;}
-  .blk-path li{padding-left:2px;}
-  .blk-path a{color:var(--green-d);font-weight:600;word-break:break-all;}
+  .blk-card.c1{background:#f1fbf8;border-color:#d9f1e9;}
+  .blk-card.c2{background:#f3f7fe;border-color:#e0eafb;}
+  .blk-card.c3{background:#f7f5fe;border-color:#e8e2fb;}
+  .blk-card .bc-ic{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#fff;}
+  .blk-card .bc-ic svg{width:16px;height:16px;}
+  .blk-card.c1 .bc-ic{color:#00a88f;box-shadow:0 2px 6px rgba(0,184,158,.12);}
+  .blk-card.c2 .bc-ic{color:#3b7fe0;box-shadow:0 2px 6px rgba(59,127,224,.12);}
+  .blk-card.c3 .bc-ic{color:#7a63d8;box-shadow:0 2px 6px rgba(122,99,216,.12);}
+  .blk-card .bc-tx{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .blk-card b{font-size:12px;font-weight:700;color:var(--ink-900);letter-spacing:.2px;}
+  .blk-card .bc-tx > span{font-size:10.5px;line-height:1.55;color:var(--ink-500);word-break:break-all;}
+  .blk-card a{color:var(--green-d);font-weight:600;word-break:break-all;}
+  .blk-url{
+    display:flex;align-items:center;gap:7px;margin-top:9px;padding:9px 11px;
+    border-radius:10px;background:#f1fbf8;border:1px dashed #bfe9dd;
+    color:var(--green-d);font-size:11.5px;font-weight:600;text-decoration:none;
+  }
+  .blk-url:hover{background:#e8f8f2;}
+  .blk-url svg{width:14px;height:14px;flex:none;}
+  .blk-url span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  @media(max-width:380px){
+    .blk-cards{grid-template-columns:1fr;gap:8px;}
+    .blk-card{flex-direction:row;align-items:center;gap:10px;padding:10px 12px;}
+    .blk-card .bc-tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  }
   .blk-acts{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
   .blk-acts a{
     height:40px;padding:0 20px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
@@ -389,7 +418,7 @@
       </div>
       <div class="head">
         <h1 id="chooseTitle">选择需要绑定的身份</h1>
-        <p id="chooseDesc">你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录</p>
+        <p id="chooseDesc">你在桂教通平台有如下的身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录</p>
       </div>
 
       <div class="search">
@@ -522,12 +551,34 @@
       <h2>在桂教通平台暂无账号</h2>
       <p class="blk-desc">请联系管理员维护人员信息，维护完成后再进行可信认证。</p>
       <div class="blk-path">
-        <b>维护路径</b>
-        <ol>
-          <li>登录桂教通门户 <a href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">https://www.gx.smartedu.cn/portal</a></li>
-          <li>登录后进入「我的空间」</li>
-          <li>在顶部导航进入「组织中心」，维护对应的人员信息</li>
-        </ol>
+        <div class="blk-path-h"><b>维护路径</b></div>
+        <div class="blk-cards">
+          <div class="blk-card c1">
+            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg></span>
+            <div class="bc-tx">
+              <b>桂教通门户</b>
+              <span>登录桂教通门户</span>
+            </div>
+          </div>
+          <div class="blk-card c2">
+            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="1.6"/></svg></span>
+            <div class="bc-tx">
+              <b>我的空间</b>
+              <span>登录后进入个人空间</span>
+            </div>
+          </div>
+          <div class="blk-card c3">
+            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17M5.5 20.5V8.2l6.5-4.7 6.5 4.7v12.3M9.2 11.2h1.1M13.7 11.2h1.1M9.2 14.4h1.1M13.7 14.4h1.1M10.2 20.5v-3.4h3.6v3.4"/></svg></span>
+            <div class="bc-tx">
+              <b>组织中心</b>
+              <span>顶部导航进入，维护对应的人员信息</span>
+            </div>
+          </div>
+        </div>
+        <a class="blk-url" href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 1 0-5.7-5.7L11.9 6.4"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 1 0 5.7 5.7l1.2-1.2"/></svg>
+          <span>https://www.gx.smartedu.cn/portal</span>
+        </a>
       </div>
       <div class="blk-acts">
         <a class="primary" href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">前往桂教通门户</a>
@@ -601,7 +652,7 @@
   const T = IS_CERT ? {
     verified:   '当前账号已登录',
     chooseTitle:'选择需要绑定的身份',
-    chooseDesc: '你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
+    chooseDesc: '你在桂教通平台有如下的身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
     leftLb:     '桂教通账号',
     rightLb:    '可信平台',
     leftSb:     '已登录',
@@ -616,7 +667,7 @@
   } : {
     verified:   '可信身份已核验通过',
     chooseTitle:'选择需要绑定的身份',
-    chooseDesc: '你在桂教通平台有如下那么多个身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
+    chooseDesc: '你在桂教通平台有如下的身份，请选择一个与可信平台绑定，绑定成功后，以后通过可信认证就是以该绑定身份登录',
     leftLb:     '可信身份',
     rightLb:    '桂教通账号',
     leftSb:     '已认证',
@@ -781,8 +832,8 @@
         data-org="${o.org}" data-short="${o.short}">
         <span class="rd"></span>
         <span class="og-main">
-          <span class="og-name"><span class="og-tag tag-${o.role}">${o.role === 'teacher' ? '教师' : '管理员'}</span><span class="og-tx">${o.org}</span></span>
-          <span class="og-sub">${o.person}</span>
+          <span class="og-name"><span class="og-tx">${o.org}</span></span>
+          <span class="og-sub"><span class="og-tag tag-${o.role}">${o.role === 'teacher' ? '教师' : '管理员'}</span><span class="og-sub-tx">${o.person}</span></span>
         </span>
       </button>`).join('');
     orgList.hidden = hit.length === 0;
