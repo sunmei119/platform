@@ -160,9 +160,9 @@
   }
   .foot svg{flex:none;width:13px;height:13px;margin-top:2px;color:#a9b6c9;}
 
-  /* ---------------- 选择绑定机构（首次绑定前） ---------------- */
+  /* ---------------- 选择绑定身份（首次绑定前） ---------------- */
   .choose-view{display:none;}
-  /* 选择态：面板变成纵向 flex，列表占满剩余高度并独立滚动，机构再多也不撑破页面 */
+  /* 选择态：面板变成纵向 flex，列表占满剩余高度并独立滚动，身份再多也不撑破页面 */
   .panel.choosing{
     display:flex;flex-direction:column;
     height:min(780px,calc(100vh - 96px));
@@ -374,7 +374,7 @@
 <div class="stage">
   <div class="panel" id="panel" role="status" aria-live="polite">
 
-    <!-- 选择绑定机构（未绑定时的第一步） -->
+    <!-- 选择绑定身份（未绑定时的第一步） -->
     <div class="choose-view" id="chooseView">
       <div class="top">
         <span class="verified">
@@ -389,25 +389,25 @@
 
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.4 16.4 4 4"/></svg>
-        <input id="orgSearch" type="text" placeholder="搜索机构名称" autocomplete="off" aria-label="搜索机构">
+        <input id="orgSearch" type="text" placeholder="搜索身份或机构名称" autocomplete="off" aria-label="搜索身份">
         <button class="clr" id="orgClear" type="button" aria-label="清空" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
 
       <div class="list-meta">
-        <span id="orgCount">共 10 个机构</span>
-        <span class="hint">当前仅显示与你身份关联的机构</span>
+        <span id="orgCount">共 10 个身份</span>
+        <span class="hint">当前仅显示与你关联的身份</span>
       </div>
 
       <div class="list-wrap" id="listWrap">
-        <div class="org-list" id="orgList" role="radiogroup" aria-label="绑定机构"></div>
+        <div class="org-list" id="orgList" role="radiogroup" aria-label="绑定身份"></div>
       </div>
 
       <div class="no-res" id="noRes" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.4 16.4 4 4"/></svg>
-        <b>没有匹配的机构</b>
-        <span>换个关键词试试，或联系学校管理员确认机构分配</span>
+        <b>没有匹配的身份</b>
+        <span>换个关键词试试，或联系管理员确认身份信息</span>
       </div>
 
       <div class="pick-bar" id="pickBar">
@@ -543,7 +543,7 @@
 <script>
   /* from=trust：登录页「可信认证」入口发起（未登录 → 验手机号）
      from=cert ：门户「可信认证」入口发起（账号已存在，只判定是否已绑可信平台）
-     两者共用同一套绑定判定：未绑定 → 选机构并绑定；已绑定 → 静默登录 */
+     两者共用同一套绑定判定：未绑定 → 选身份并绑定；已绑定 → 静默登录 */
   const qs = new URLSearchParams(location.search);
   const IS_CERT = qs.get('from') === 'cert';
   const PORTAL = 'portal-harmony/index.html?login=trust';
@@ -604,7 +604,7 @@
     bindTitle:  '正在开通可信认证',
     bindDesc:   '当前账号尚未与可信平台绑定，正在建立可信认证关系<br>仅建立身份对应关系，不会改变原有机构与权限',
     boundTitle: '正在完成可信认证',
-    boundDesc:  '当前账号已与可信平台绑定，无需再次选择机构<br>正在校验认证关系并同步机构与权限',
+    boundDesc:  '当前账号已与可信平台绑定，无需再次选择身份<br>正在校验认证关系并同步机构与权限',
     boundOk:    '可信认证已完成，正在以可信认证方式进入桂教通平台',
     step2Run:   '未查到认证记录，自动创建',
     step2Done:  '未查到，已新建'
@@ -619,7 +619,7 @@
     bindTitle:  '正在建立身份绑定',
     bindDesc:   '首次通过可信认证，正在把可信身份与你的桂教通账号关联<br>仅建立身份对应关系，不会改变原有机构与权限',
     boundTitle: '正在静默登录',
-    boundDesc:  '你的可信身份已完成绑定，无需再次选择机构<br>正在校验绑定关系并同步机构与权限',
+    boundDesc:  '你的可信身份已完成绑定，无需再次选择身份<br>正在校验绑定关系并同步机构与权限',
     boundOk:    '欢迎回来，正在为你进入桂教通平台',
     step2Run:   '未找到绑定关系，自动创建',
     step2Done:  '未找到，已新建'
@@ -701,7 +701,7 @@
     }, 260 + STEP_MS * 3);
   }
 
-  /* ---------------- 已绑定：静默登录，不再询问机构 ---------------- */
+  /* ---------------- 已绑定：静默登录，不再询问身份 ---------------- */
   function runBound(){
     const my = ++token;
     clearAll();
@@ -736,17 +736,18 @@
 
   /* ---------------- 选择绑定身份 ---------------- */
   /* 一个用户在桂教通可能关联多个身份，这里按真实场景给足数据量 */
+  /* 有账号首次绑定：列表项按截图口径展示「身份 + 机构 + 姓名」，样式与 DOM 结构保持不变 */
   const ORGS = [
-    { org:'中国东信 · 测试学校',      sub:'南宁市青秀区 · 基础教育 · 学校管理员已审核',   short:'测试学校' },
-    { org:'广西壮族自治区教育厅',      sub:'南宁市 · 省级教育行政部门 · 统一认证',        short:'自治区教育厅' },
-    { org:'南宁市第二中学',          sub:'南宁市青秀区 · 完全中学 · 学校管理员已审核',   short:'南宁二中' },
-    { org:'广西师范大学附属中学',      sub:'桂林市七星区 · 完全中学 · 学校管理员已审核',   short:'师大附中' },
-    { org:'南宁市第三中学',          sub:'南宁市西乡塘区 · 高级中学 · 学校管理员已审核', short:'南宁三中' },
-    { org:'柳州市铁一中学',          sub:'柳州市柳北区 · 完全中学 · 学校管理员已审核',   short:'柳铁一中' },
-    { org:'桂林市第十八中学',        sub:'桂林市象山区 · 完全中学 · 学校管理员已审核',   short:'桂林十八中' },
-    { org:'北海市第一中学',          sub:'北海市海城区 · 完全中学 · 学校管理员已审核',   short:'北海一中' },
-    { org:'玉林高级中学',            sub:'玉林市玉州区 · 高级中学 · 学校管理员已审核',   short:'玉林高中' },
-    { org:'梧州市第一中学',          sub:'梧州市万秀区 · 完全中学 · 学校管理员已审核',   short:'梧州一中' }
+    { org:'桂教通小学',               sub:'教师 · 孙小美',       short:'桂教通小学' },
+    { org:'广东微校信息科技有限公司', sub:'教师 · 孙美',         short:'广东微校' },
+    { org:'广西开放大学',             sub:'管理员 · 桂教通孙美', short:'广西开放大学' },
+    { org:'中国东信-测试学校',        sub:'管理员 · 孙美',       short:'测试学校' },
+    { org:'广西壮族自治区教育厅',     sub:'管理员 · 孙美',       short:'自治区教育厅' },
+    { org:'南宁市第二中学',           sub:'教师 · 孙美',         short:'南宁二中' },
+    { org:'广西师范大学附属中学',     sub:'教师 · 孙美',         short:'师大附中' },
+    { org:'南宁市第三中学',           sub:'教师 · 孙美',         short:'南宁三中' },
+    { org:'柳州市铁一中学',           sub:'教师 · 孙美',         short:'柳铁一中' },
+    { org:'桂林市第十八中学',         sub:'教师 · 孙美',         short:'桂林十八中' }
   ];
 
   const orgList      = document.getElementById('orgList');
@@ -760,7 +761,7 @@
   const btnConfirmChoose = document.getElementById('btnConfirmChoose');
   let picked = null;
 
-  /* 渲染列表（优先匹配机构名，无命中时再退到区域等描述） */
+  /* 渲染列表（优先匹配机构名，无命中时再退到身份 / 姓名等描述） */
   function renderOrgs(){
     const kw = orgSearch.value.trim().toLowerCase();
     let hit = ORGS;
@@ -781,8 +782,8 @@
     orgList.hidden = hit.length === 0;
     noResEl.hidden = hit.length > 0;
     orgCount.textContent = kw
-      ? '找到 ' + hit.length + ' 个匹配机构'
-      : '共 ' + ORGS.length + ' 个机构';
+      ? '找到 ' + hit.length + ' 个匹配身份'
+      : '共 ' + ORGS.length + ' 个身份';
     orgClear.hidden = !kw;
     orgList.scrollTop = 0;
     syncFade();
@@ -861,7 +862,7 @@
   if(IS_CERT){
     /* 可信认证由已登录账号发起，账号必然存在，不提供「无账号」分支 */
     bNew.hidden = true;
-    bFirst.textContent = '未绑定 · 选择机构';
+    bFirst.textContent = '未绑定 · 选择身份';
     bBound.textContent = '已绑定 · 静默登录';
   }
   bFirst.addEventListener('click', ()=>{ mode = 'first';  syncDemo(); run(); });
