@@ -244,13 +244,21 @@
   .panel.blocked .done-view{display:none;}
   .panel.blocked .blocked-view{display:block;animation:fadeUp .34s var(--ease);}
   .blk-ic{
-    width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
-    background:#fff4e6;color:#e08a12;border:1px solid #ffdca8;
+    position:relative;width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,#fff9f0 0%,#ffe9c9 100%);
+    border:1px solid #ffdfb2;
+    box-shadow:0 14px 30px rgba(224,138,18,.16),inset 0 1px 0 rgba(255,255,255,.9);
   }
-  .blk-ic svg{width:30px;height:30px;}
+  .blk-ic::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,209,145,.5);}
+  .blk-ic::after{
+    content:"";position:absolute;inset:8px;border-radius:50%;
+    background:rgba(255,255,255,.78);box-shadow:inset 0 1px 4px rgba(224,138,18,.08);
+  }
+  .blk-ic svg{position:relative;z-index:1;width:36px;height:36px;}
   .blocked-view h2{font-size:19px;font-weight:800;letter-spacing:.3px;color:var(--ink-900);}
   .blk-desc{margin-top:9px;font-size:12.5px;color:var(--ink-500);line-height:1.75;}
-  /* 维护路径：三个独立「豆腐块」卡片，不再用 1/2/3 指引式列表 */
+  /* 维护路径：三个独立「豆腐块」卡片，配 1/2/3 序号图标，不再用编号指引列表 */
   .blk-path{margin-top:20px;text-align:left;}
   .blk-path-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
   .blk-path-h b{flex:none;font-size:12px;color:var(--ink-900);}
@@ -264,23 +272,18 @@
   .blk-card.c1{background:#f1fbf8;border-color:#d9f1e9;}
   .blk-card.c2{background:#f3f7fe;border-color:#e0eafb;}
   .blk-card.c3{background:#f7f5fe;border-color:#e8e2fb;}
-  .blk-card .bc-ic{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#fff;}
-  .blk-card .bc-ic svg{width:16px;height:16px;}
-  .blk-card.c1 .bc-ic{color:#00a88f;box-shadow:0 2px 6px rgba(0,184,158,.12);}
-  .blk-card.c2 .bc-ic{color:#3b7fe0;box-shadow:0 2px 6px rgba(59,127,224,.12);}
-  .blk-card.c3 .bc-ic{color:#7a63d8;box-shadow:0 2px 6px rgba(122,99,216,.12);}
+  .blk-card .bc-ic{
+    width:27px;height:27px;border-radius:9px;display:grid;place-items:center;
+    color:#fff;font-size:13px;font-weight:800;line-height:1;letter-spacing:0;
+  }
+  .blk-card.c1 .bc-ic{background:linear-gradient(135deg,#37c9b1,#00a88f);box-shadow:0 3px 8px rgba(0,168,143,.24);}
+  .blk-card.c2 .bc-ic{background:linear-gradient(135deg,#6aa7f5,#3b7fe0);box-shadow:0 3px 8px rgba(59,127,224,.24);}
+  .blk-card.c3 .bc-ic{background:linear-gradient(135deg,#a48fea,#7a63d8);box-shadow:0 3px 8px rgba(122,99,216,.24);}
   .blk-card .bc-tx{display:flex;flex-direction:column;gap:5px;min-width:0;}
   .blk-card b{font-size:12px;font-weight:700;color:var(--ink-900);letter-spacing:.2px;}
   .blk-card .bc-tx > span{font-size:10.5px;line-height:1.55;color:var(--ink-500);word-break:break-all;}
-  .blk-card a{color:var(--green-d);font-weight:600;word-break:break-all;}
-  .blk-url{
-    display:flex;align-items:center;gap:7px;margin-top:9px;padding:9px 11px;
-    border-radius:10px;background:#f1fbf8;border:1px dashed #bfe9dd;
-    color:var(--green-d);font-size:11.5px;font-weight:600;text-decoration:none;
-  }
-  .blk-url:hover{background:#e8f8f2;}
-  .blk-url svg{width:14px;height:14px;flex:none;}
-  .blk-url span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .blk-card b a{color:#2f6fed;font-weight:700;text-decoration:none;}
+  .blk-card b a:hover{text-decoration:underline;}
   @media(max-width:380px){
     .blk-cards{grid-template-columns:1fr;gap:8px;}
     .blk-card{flex-direction:row;align-items:center;gap:10px;padding:10px 12px;}
@@ -546,7 +549,14 @@
     <!-- 无账号：不自动建档，引导联系管理员维护人员信息 -->
     <div class="blocked-view" id="blockedView">
       <span class="blk-ic">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5.6"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs><linearGradient id="blkIcoGrad" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ad46"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+          <circle cx="17" cy="13.5" r="5.2" stroke="url(#blkIcoGrad)" stroke-width="2.2"/>
+          <path d="M8 28.2c1.1-5.1 4.4-7.8 9-7.8s7.9 2.7 9 7.8" stroke="url(#blkIcoGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="28" cy="8" r="5.4" fill="#fff" stroke="#f0a33a" stroke-width="1.6"/>
+          <path d="M28 5.6v3.2" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="28" cy="10.6" r=".95" fill="#d97706"/>
+        </svg>
       </span>
       <h2>在桂教通平台暂无账号</h2>
       <p class="blk-desc">请联系管理员维护人员信息，维护完成后再进行可信认证。</p>
@@ -554,31 +564,27 @@
         <div class="blk-path-h"><b>维护路径</b></div>
         <div class="blk-cards">
           <div class="blk-card c1">
-            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg></span>
+            <span class="bc-ic"><b>1</b></span>
             <div class="bc-tx">
-              <b>桂教通门户</b>
+              <b><a href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener" title="https://www.gx.smartedu.cn/portal">桂教通门户</a></b>
               <span>登录桂教通门户</span>
             </div>
           </div>
           <div class="blk-card c2">
-            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="1.6"/></svg></span>
+            <span class="bc-ic"><b>2</b></span>
             <div class="bc-tx">
               <b>我的空间</b>
               <span>登录后进入个人空间</span>
             </div>
           </div>
           <div class="blk-card c3">
-            <span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17M5.5 20.5V8.2l6.5-4.7 6.5 4.7v12.3M9.2 11.2h1.1M13.7 11.2h1.1M9.2 14.4h1.1M13.7 14.4h1.1M10.2 20.5v-3.4h3.6v3.4"/></svg></span>
+            <span class="bc-ic"><b>3</b></span>
             <div class="bc-tx">
               <b>组织中心</b>
               <span>顶部导航进入，维护对应的人员信息</span>
             </div>
           </div>
         </div>
-        <a class="blk-url" href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 1 0-5.7-5.7L11.9 6.4"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 1 0 5.7 5.7l1.2-1.2"/></svg>
-          <span>https://www.gx.smartedu.cn/portal</span>
-        </a>
       </div>
       <div class="blk-acts">
         <a class="primary" href="https://www.gx.smartedu.cn/portal" target="_blank" rel="noopener">前往桂教通门户</a>
